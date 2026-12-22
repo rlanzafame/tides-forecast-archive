@@ -1,0 +1,3 @@
+# Keep the saved forecasts byte-for-byte as CNRFC served them.
+data/** -text
+* text=auto eol=lf
