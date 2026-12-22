@@ -31,6 +31,14 @@ before it, how it changed, and how far off it was. Used by the
 - `data/issuances.csv`: one line per saved forecast (point, issuance time in UTC and
   Pacific, file, rows, forecast rows, time saved).
 
+- `data/observed/<STA>_<sensor>/<YYYY>/<STA>_<sensor>_<YYYY-MM>.csv`: the observed CDEC
+  readings at the same points (every 15 minutes, columns `time_utc,value`) from January 2015,
+  so forecasts can be checked against what happened long after the readings leave short live
+  windows. Sensor 1 is stage (ft), 20 is flow (cfs). `data/observed/stations.csv` lists the
+  series: MAL, ANH, RVB, FPT, VNS and LIS stage; FPT, VNS and LIS flow. A second Action saves
+  the last 10 days once a day (overlapping, so revised readings replace old ones). CDEC serves
+  Pacific Standard Time all year; the files are in UTC.
+
 Files can be read directly, for example
 `https://raw.githubusercontent.com/rlanzafame/tides-forecast-archive/main/data/issuances.csv`.
 
@@ -40,4 +48,9 @@ Files can be read directly, for example
   minutes past each hour. GitHub can delay scheduled runs, and a forecast replaced within
   the hour would be missed.
 - The data is from NOAA/NWS (public domain). This archive is not affiliated with NOAA.
-- To run the fetch by hand: `node scripts/fetch.mjs` (Node 22 or newer).
+- To run the fetch by hand: `node scripts/fetch.mjs` (Node 22 or newer). Observed readings:
+  `node scripts/observed.mjs` (last 10 days) or `node scripts/observed.mjs --from 2015-01-01
+  [--to YYYY-MM-DD]` (backfill a month at a time); the Action can also be started by hand
+  with those dates.
+- Observed data: California Department of Water Resources, CDEC (cdec.water.ca.gov);
+  provisional readings may be revised.

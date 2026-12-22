@@ -1,0 +1,10 @@
+cdec_station,sensor,units,forecast_point,name,folder
+MAL,1,ft,MLIC1,"Sacramento River at Mallard Island, stage",MAL_1
+ANH,1,ft,ATIC1,"San Joaquin River at Antioch, stage",ANH_1
+RVB,1,ft,RVBC1,"Sacramento River at Rio Vista Bridge, stage",RVB_1
+FPT,1,ft,FPOC1,"Sacramento River at Freeport, stage",FPT_1
+FPT,20,cfs,FPOC1,"Sacramento River at Freeport, flow",FPT_20
+VNS,1,ft,VNSC1,"San Joaquin River at Vernalis, stage",VNS_1
+VNS,20,cfs,VNSC1,"San Joaquin River at Vernalis, flow",VNS_20
+LIS,1,ft,LSBC1,"Yolo Bypass at Lisbon, stage",LIS_1
+LIS,20,cfs,LSBC1,"Yolo Bypass at Lisbon, flow",LIS_20
